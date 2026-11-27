@@ -1,0 +1,99 @@
+/* Krishika shared UI layer (customer pages) — loaded AFTER shop.css.
+   Visual/motion only. Every motion rule is disabled under prefers-reduced-motion at the bottom. */
+:root{--kr-ease:cubic-bezier(.2,.7,.2,1);--kr-gold:#b99a61;--kr-olive:#222b1d;--kr-ivory:#f4efe5;--kr-focus:#8a6d2f}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body.shop-page{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+
+/* Accessible, brand-coloured focus ring (keyboard only) */
+.shop-page :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--kr-focus);outline-offset:3px;border-radius:2px}
+.kr-skip{position:absolute;left:12px;top:-60px;z-index:2000;background:var(--kr-olive);color:#fff8e9;padding:10px 16px;font:500 12px Jost,sans-serif;letter-spacing:.08em;text-decoration:none;transition:top .2s var(--kr-ease)}
+.kr-skip:focus{top:12px}
+
+/* Header: soft glass + shadow once scrolled; animated link underline */
+.shop-header{backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);background:rgba(248,243,233,.94);transition:box-shadow .3s,padding .3s}
+.shop-header.is-scrolled{box-shadow:0 10px 30px rgba(34,43,29,.08)}
+.shop-header nav a,.shop-actions a{position:relative}
+.shop-header nav a::after,.shop-actions a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--kr-gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--kr-ease)}
+.shop-header nav a:hover::after,.shop-actions a:hover::after,.shop-header nav a:focus-visible::after{transform:scaleX(1)}
+@media(max-width:900px){.shop-header nav a::after{display:none}}
+
+/* Buttons: lift + gold sheen, clear pressed state */
+.btn{position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s,transform .25s var(--kr-ease),box-shadow .25s}
+.btn.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(222,193,139,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--kr-ease);pointer-events:none}
+.btn.primary:hover::before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(34,43,29,.14)}
+.btn:active,.tap-feedback{transform:scale(.97)!important;box-shadow:none}
+.btn.is-busy{opacity:.7;pointer-events:none}
+.btn.is-busy::after{content:"";width:11px;height:11px;margin-left:10px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:krSpin .7s linear infinite}
+@keyframes krSpin{to{transform:rotate(360deg)}}
+
+/* Cards: gentle lift; image eases, never crops the garment (contain is set in shop.css) */
+.product-card{transition:transform .4s var(--kr-ease)}
+.product-card:hover{transform:translateY(-4px)}
+.product-image{box-shadow:0 0 0 1px rgba(185,154,97,.14);transition:box-shadow .4s}
+.product-card:hover .product-image{box-shadow:0 18px 38px rgba(34,43,29,.14),0 0 0 1px rgba(185,154,97,.35)}
+.product-image img{transition:transform .7s var(--kr-ease),opacity .5s}
+.product-card:hover .product-image img{transform:scale(1.03)}
+
+/* Images: fade in once loaded (class added by JS only for images still loading) + graceful fallback */
+img.kr-img-pending{opacity:0}
+.kr-img-failed{position:relative;background:linear-gradient(135deg,#ece4d3,#f8f3e9 55%,#e3d8c1)!important}
+.kr-img-failed img{display:none!important}
+.kr-img-failed::before{content:"KRISHIKA";position:absolute;inset:0;display:grid;place-items:center;font:500 13px Jost,sans-serif;letter-spacing:.4em;color:#9a8250}
+.kr-img-failed::after{content:"Image coming soon";position:absolute;left:0;right:0;top:calc(50% + 22px);text-align:center;font:300 11px Jost,sans-serif;letter-spacing:.12em;color:#8b8575}
+
+/* Scroll reveal: JS marks ONLY below-the-fold elements, so nothing above the fold flickers */
+.kr-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--kr-ease),transform .7s var(--kr-ease);transition-delay:var(--kr-d,0ms)}
+.kr-reveal.kr-in{opacity:1;transform:none}
+
+/* Notices slide in; success/error clearly distinct */
+.notice{animation:krNotice .5s var(--kr-ease) both;border-left:3px solid var(--kr-gold)}
+.notice.success{background:#e4ecd9;border-left-color:#5b7a4a}.notice.error{border-left-color:#a24a3d}
+@keyframes krNotice{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Forms: comfortable targets, focus glow, inline validation state (after the user has interacted) */
+.form-card input,.form-card select,.form-card textarea,.filters input,.filters select,.buy-form input,.buy-form select,.coupon-form input,.inline-form input{transition:border-color .2s,box-shadow .2s,background .2s;max-width:100%}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus,.filters input:focus,.filters select:focus,.buy-form input:focus,.coupon-form input:focus{border-color:var(--kr-gold);box-shadow:0 0 0 3px rgba(185,154,97,.2);outline:none;background:#fff}
+.form-card input[type=text],.form-card input[type=email],.form-card input[type=password],.form-card input[type=tel],.form-card input[type=number],.form-card select,.form-card textarea{width:100%;box-sizing:border-box}
+.form-card input.kr-touched:invalid,.form-card textarea.kr-touched:invalid{border-color:#a24a3d;box-shadow:0 0 0 3px rgba(162,74,61,.12)}
+.form-card p{margin:0 0 16px}.form-card label{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+.form-card .errorlist{list-style:none;margin:0 0 6px;padding:0;color:#a24a3d;font-size:12px}
+.form-card .helptext{display:block;color:#7a7365;font-size:11px;margin-top:4px}
+.form-card{animation:krRise .7s var(--kr-ease) both}
+@keyframes krRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Cart / lists / empty states */
+.cart-row{transition:background .25s}.cart-row:hover{background:rgba(255,253,248,.7)}
+.cart-thumb,.cart-row img{max-width:100%;object-fit:contain;background:#f8f3e9}
+.empty-state{animation:krRise .7s var(--kr-ease) both}
+.table-scroll,.account-order{max-width:100%;overflow-x:auto}
+
+/* Lightbox: eased fade + image scale-in, keeps original ratio */
+.image-lightbox:not([hidden]) img{animation:krZoom .35s var(--kr-ease) both}
+@keyframes krZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+/* Mobile spacing / overflow fixes */
+@media(max-width:900px){
+ .shop-header{padding:12px 4vw}
+ .shop-main{overflow-x:clip}
+ .mobile-menu-toggle{min-height:44px}
+ .shop-header nav a,.shop-actions a{min-height:36px;display:inline-flex;align-items:center}
+ .detail-gallery{max-width:100%}
+}
+@media(max-width:560px){
+ .form-card{padding:24px 18px;box-sizing:border-box;max-width:100%}
+ .btn{min-height:44px}
+ .shop-footer{padding:36px 22px 20px;gap:22px}
+ .page-heading{padding:44px 18px 28px}
+ .cart-row{grid-template-columns:84px 1fr;gap:12px}
+ .cart-row>*:nth-child(3){grid-column:1/-1}
+}
+@media(hover:none){.product-card:hover,.btn:hover{transform:none;box-shadow:none}.product-card:hover .product-image img{transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .kr-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .notice,.form-card,.empty-state,.image-lightbox:not([hidden]) img,.btn.is-busy::after{animation:none!important}
+ img.kr-img-pending{opacity:1}
+}

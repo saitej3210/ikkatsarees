@@ -1,0 +1,5 @@
+{
+  "name": "ikkatsarees",
+  "private": true,
+  "scripts": { "deploy": "node -e \"require('child_process').execSync(process.platform==='win32'?'deploy.bat':'bash deploy.sh',{stdio:'inherit'})\"" }
+}
